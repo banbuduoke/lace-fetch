@@ -1,0 +1,30 @@
+name: Fetch Aeroptera Lace II package from Google Drive
+
+on:
+  workflow_dispatch:
+
+jobs:
+  fetch-and-push:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout helper repo
+        uses: actions/checkout@v4
+
+      - name: Download 30 files from Google Drive
+        run: |
+          python download_lace.py "$RUNNER_TEMP/lace"
+
+      - name: Push package to Gitee
+        env:
+          GITEE_TOKEN: ${{ secrets.GITEE_TOKEN }}
+        run: |
+          set -e
+          git clone "https://chuan_xue:${GITEE_TOKEN}@gitee.com/chuan_xue/Aeroptera-Design-Lace.git" "$RUNNER_TEMP/repo"
+          mkdir -p "$RUNNER_TEMP/repo/Lace II Aero Launch Package"
+          cp "$RUNNER_TEMP/lace"/* "$RUNNER_TEMP/repo/Lace II Aero Launch Package/"
+          cd "$RUNNER_TEMP/repo"
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add .
+          git commit -m "Add Lace II Aero design files from Google Drive" || echo "nothing to commit"
+          git push origin HEAD:main
