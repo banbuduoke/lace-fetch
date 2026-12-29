@@ -1,31 +1,32 @@
-name: Fetch Aeroptera Lace II package from Google Drive
+name: Fetch extra Aeroptera Lace QR-code files
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 jobs:
-  fetch-and-push:
+  fetch-extra:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout helper repo
         uses: actions/checkout@v4
 
-      - name: Download 30 files from Google Drive
+      - name: Download extra files from Google Drive
         run: |
-          python download_lace.py "$RUNNER_TEMP/lace"
+          python download_extra.py "$RUNNER_TEMP/extra"
 
-      - name: Push package to Gitee
+      - name: Push extra files to Gitee
         env:
           GITEE_TOKEN: ${{ secrets.GITEE_TOKEN }}
         run: |
           set -e
           git clone "https://chuan_xue:${GITEE_TOKEN}@gitee.com/chuan_xue/Aeroptera-Design-Lace.git" "$RUNNER_TEMP/repo"
-          mkdir -p "$RUNNER_TEMP/repo/Lace II Aero Launch Package"
-          find "$RUNNER_TEMP/repo/Lace II Aero Launch Package" -name '*"*' -delete
-          cp "$RUNNER_TEMP/lace"/* "$RUNNER_TEMP/repo/Lace II Aero Launch Package/"
+          mkdir -p "$RUNNER_TEMP/repo/Lace Aero Sliced Parts Reference"
+          cp "$RUNNER_TEMP/extra"/* "$RUNNER_TEMP/repo/Lace Aero Sliced Parts Reference/"
           cd "$RUNNER_TEMP/repo"
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
           git add .
-          git commit -m "Add Lace II Aero design files from Google Drive" || echo "nothing to commit"
+          git commit -m "Add Lace Aero sliced 3MF references and Lace Manual PDF" || echo "nothing to commit"
           git push origin HEAD:main
