@@ -21,6 +21,7 @@ jobs:
           set -e
           git clone "https://chuan_xue:${GITEE_TOKEN}@gitee.com/chuan_xue/Aeroptera-Design-Lace.git" "$RUNNER_TEMP/repo"
           mkdir -p "$RUNNER_TEMP/repo/Lace II Aero Launch Package"
+          find "$RUNNER_TEMP/repo/Lace II Aero Launch Package" -name '*"*' -delete
           cp "$RUNNER_TEMP/lace"/* "$RUNNER_TEMP/repo/Lace II Aero Launch Package/"
           cd "$RUNNER_TEMP/repo"
           git config user.name "github-actions"

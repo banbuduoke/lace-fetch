@@ -39,7 +39,7 @@ FILES = [
     ("AE16_Landing_Gear_Long.stl", "1k2T0vRp8mBFGPix1d2whIVnDXaR5KjBp", 8.0),
     ("AE17_Landing_Gear_Short.stl", "1kFhs1WYL6gFOjzC3jkS8bo3qUBEIZLG6", 8.3),
     ("Aeroptera License.pdf", "1EwdnTzNWfnsbYucqVbMHzyEtxaXLEm3E", 0.097),
-    ("Lace II \"Aero\" User Manual.pdf", "1tOxmMcpEjnwixdiVsBNsXsbG8DD2gSys", 21.0),
+    ("Lace II Aero User Manual.pdf", "1tOxmMcpEjnwixdiVsBNsXsbG8DD2gSys", 21.0),
     ("XE6C_Flight_Control_Bridge_Pixhawk_6C.stl", "1kG5BJ3P21natOCF0ebGYt_cKruKdk-sF", 4.1),
     ("XE6C_PM07_Plate.stl", "1_JdgaJyf3XW_LcoP2PIiQnu5rsHwa8tw", 2.9),
     ("XE13-C_Canted_Motor_Mounting_A(1,2) V2.stl", "1gOATv71IaAzavnUebGfATkWhMTuGMkDi", 15.1),
